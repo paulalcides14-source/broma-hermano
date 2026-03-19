@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Over</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            padding: 0 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+        }
+        button {
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .btn-yes {
+            background-color: #4CAF50;
+            color: white;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.6);
+            z-index: 10;
+            animation: pulseGlow 2s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 10px rgba(76, 175, 80, 0.4); }
+            100% { box-shadow: 0 0 25px rgba(76, 175, 80, 0.9); }
+        }
+        .btn-yes:hover {
+            transform: scale(1.1);
+        }
+        .btn-no {
+            background-color: #F44336;
+            color: white;
+            box-shadow: 0 0 20px rgba(244, 67, 54, 0.4);
+            z-index: 5;
+        }
+        #success-message {
+            display: none;
+            font-size: 2rem;
+            color: #4CAF50;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.8);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>¿Over me prestas plata? 🥺</h1>
+    <div class="buttons">
+        <button class="btn-yes" onclick="showSuccess()">SÍ</button>
+        <button class="btn-no" id="btnNo">NO</button>
+    </div>
+    <div id="success-message">
+        ¡Sabía que dirías que sí! 😎<br><br>
+        <span style="font-size: 1.2rem; color: #fff;">(la pamela me dio la idea)</span><br><br>
+        <span style="font-size: 3rem;">😂🤝</span>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        
+        // Función para mover el botón de "NO" aleatoriamente por la pantalla
+        const moveButton = () => {
+            btnNo.style.position = 'absolute';
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            // El botón arranca centrado, así que el máximo que se puede mover es la mitad de la pantalla
+            // Menos el tamaño del botón y un pequeño margen.
+            const maxX = (windowWidth / 2) - btnNo.offsetWidth;
+            const maxY = (windowHeight / 2) - btnNo.offsetHeight - 20;
+            
+            // Math.random() * 2 - 1 da un número entre -1 y 1
+            const x = (Math.random() * 2 - 1) * maxX;
+            const y = (Math.random() * 2 - 1) * maxY;
+            
+            btnNo.style.transform = `translate(${x}px, ${y}px)`;
+        };
+
+        // Escucha cuando intentan clickear o tocar el botón (desktop y celular)
+        btnNo.addEventListener('mouseover', moveButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita que el toque se registre temporalmente
+            moveButton();
+        });
+
+        // Evento por si logran clickearlo milagrosamente
+        btnNo.addEventListener('click', moveButton);
+
+        function showSuccess() {
+            document.querySelector('.buttons').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
